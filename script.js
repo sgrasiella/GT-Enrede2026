@@ -52,12 +52,31 @@ document.addEventListener('DOMContentLoaded', () => {
     prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
     nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
     
+    // Fullscreen Logic
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    function toggleFullScreen() {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(err => {
+                console.log(`Error attempting to enable fullscreen: ${err.message}`);
+            });
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            }
+        }
+    }
+    if (fullscreenBtn) {
+        fullscreenBtn.addEventListener('click', toggleFullScreen);
+    }
+    
     // Keyboard navigation
     document.addEventListener('keydown', (e) => {
         if (e.key === 'ArrowRight' || e.key === 'Space') {
             goToSlide(currentSlide + 1);
         } else if (e.key === 'ArrowLeft') {
             goToSlide(currentSlide - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+            toggleFullScreen();
         }
     });
 });
